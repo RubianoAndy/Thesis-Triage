@@ -736,6 +736,7 @@ button:active { transform:translateY(1px); }
   #btn-skip, #btn-quit { max-width:none !important; flex:1 1 0 !important; min-width:0 !important; margin:0 !important;
                          white-space:normal; font-size:14px; }
   /* Cuestionario y resumen */
+  .scale-legend { flex-direction:column; align-items:flex-start; gap:8px; }
   .survey-actions { flex-direction:column-reverse !important; gap:8px !important; }
   #btn-submit, #btn-later, #btn-continue, #btn-exit { max-width:none !important; width:100% !important; margin:0 !important; }
   .stats { gap:10px; }

@@ -68,7 +68,8 @@ Cuaderno de Colab (Thesis-Project)            Hugging Face (dataset privado)    
 ├── README.md            # Este archivo
 ├── assets/
 │   └── images/          # Logo institucional y foto del autor
-├── docs/                # Capturas de las cuatro pantallas (se muestran en este README)
+├── docs/                # Capturas de las cuatro pantallas en escritorio (se muestran en este README)
+│   └── mobile/          # Las mismas cuatro pantallas en un teléfono (390 px de ancho)
 └── data/                # ⛔ se crea en ejecución y no se versiona: carpeta local sincronizada con el dataset
     ├── manual/          #    <anotador>.csv  → id, orden_llegada, etiqueta_humana, segundos
     ├── consent/         #    <anotador>.json → constancia de aceptación del consentimiento
@@ -94,6 +95,8 @@ Atajos de teclado: **A** (Alta), **M** (Media), **B** (Baja), **S** (Saltar) y *
 
 **Ajuste a la pantalla.** Cada pantalla ocupa exactamente el alto de la ventana, sin desplazamiento de página: solo se desplazan el texto del consentimiento, el cuerpo de la PQR y el formulario del cuestionario. En pantallas de alto medio (≤ 860 px, p. ej. portátiles de 1366 × 768) la bienvenida pasa a una versión compacta y, por debajo de 700 px, se vuelve al desplazamiento normal.
 
+**Versión móvil.** En pantallas de hasta 760 px de ancho la plataforma se reorganiza en una sola columna con desplazamiento normal de la página: la cabecera se compacta, el consentimiento conserva su propio recuadro desplazable, la PQR se muestra completa con letra más pequeña y texto justificado, los botones **Alta / Media / Baja** se apilan a todo el ancho para tocarlos con el pulgar y el cuestionario muestra las cinco opciones debajo de cada afirmación.
+
 <div align="center">
     <img src="docs/01-bienvenida.png" width="720" alt="Pantalla de bienvenida: consentimiento informado, identificador y guía de niveles"><br>
     <em>1 · Bienvenida</em><br><br>
@@ -103,6 +106,18 @@ Atajos de teclado: **A** (Alta), **M** (Media), **B** (Baja), **S** (Saltar) y *
     <em>3 · Cuestionario</em><br><br>
     <img src="docs/04-resumen.png" width="720" alt="Pantalla de resumen: estadísticas de la sesión y estado del cuestionario"><br>
     <em>4 · Resumen</em>
+</div>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/mobile/01-bienvenida.png" width="190" alt="Bienvenida en un teléfono"><br><em>1 · Bienvenida</em></td>
+    <td align="center"><img src="docs/mobile/02-triaje.png" width="190" alt="Triaje en un teléfono"><br><em>2 · Triaje</em></td>
+    <td align="center"><img src="docs/mobile/03-cuestionario.png" width="190" alt="Cuestionario en un teléfono"><br><em>3 · Cuestionario</em></td>
+    <td align="center"><img src="docs/mobile/04-resumen.png" width="190" alt="Resumen en un teléfono"><br><em>4 · Resumen</em></td>
+  </tr>
+</table>
+<em>Versión móvil (390 px de ancho)</em>
 </div>
 
 ### Guía de clasificación mostrada al anotador

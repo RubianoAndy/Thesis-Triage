@@ -16,7 +16,6 @@
 |--------|----------|
 | **Autor** | Andrés Giovanny Rubiano Muñoz "Andy Rubiano" |
 | **Correo** | arubiano67@unisalle.edu.co |
-| **Tutor** | Paola Andrea Zambrano Garcia |
 | **Programa** | Maestría en Inteligencia Artificial |
 | **Universidad** | Universidad de La Salle |
 | **Líneas de Investigación** | Procesamiento del Lenguaje Natural (NLP) y Aprendizaje Profundo (Deep Learning) |

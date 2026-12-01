@@ -265,8 +265,6 @@ CONSENT_MD = f"""
 
 **Investigador:** {AUTHOR}.
 
-**Tutor:** Paola Andrea Zambrano García.
-
 **Propósito.** El ejercicio forma parte de una investigación que compara la clasificación automática de
 PQRs, realizada por un modelo de inteligencia artificial, frente a la clasificación hecha por personas. Su
 tarea consiste en leer, una a una, las PQRs de un lote y asignar a cada una un nivel de urgencia (Alta,

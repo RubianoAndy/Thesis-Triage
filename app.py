@@ -262,7 +262,7 @@ CONSENT_MD = f"""
 ### Consentimiento informado para anotadores
 
 **Proyecto de grado:** {TITLE}.
-**Investigador:** {AUTHOR}. **Directora:** Paola Andrea Zambrano García.
+**Investigador:** {AUTHOR}. **Tutora:** Paola Andrea Zambrano García.
 
 **Propósito.** El ejercicio forma parte de una investigación que compara la clasificación automática de
 PQRs, realizada por un modelo de inteligencia artificial, frente a la clasificación hecha por personas. Su
@@ -287,7 +287,7 @@ resultado.
 
 **Uso de la información.** Exclusivamente académico, dentro de este proyecto de grado y las publicaciones
 que de él se deriven. Las decisiones y las respuestas se presentan siempre de forma agregada y bajo
-seudónimo, con acceso restringido al investigador y a la directora, y pueden eliminarse a solicitud del
+seudónimo, con acceso restringido al investigador y a la tutora, y pueden eliminarse a solicitud del
 participante.
 
 **Voluntariedad.** La participación es libre y voluntaria; puede abstenerse de responder o retirarse en

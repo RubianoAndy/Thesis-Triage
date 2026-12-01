@@ -61,7 +61,7 @@ KEYS = {"a": "Alta", "m": "Media", "b": "Baja"}
 OUTPUT_FIELDS = ["id", "orden_llegada", "etiqueta_humana", "segundos"]
 
 PROGRAM = "Maestría en Inteligencia Artificial"
-FACULTY = "Facultad de Ingeniería · Universidad de La Salle"
+FACULTY = "Facultad de Ingeniería | Universidad de La Salle"
 AUTHOR  = "Andrés Giovanny Rubiano Muñoz"
 TITLE   = ("Triage automático de PQRs por nivel de urgencia en el sector energético "
            "con aprendizaje profundo a partir de un dataset sintético")
@@ -340,7 +340,7 @@ def header_html(title, subtitle, step=1):
   </div>
   <div class="header-main">
     <div class="header-text">
-      <div class="eyebrow">Proyecto de grado &nbsp;·&nbsp; {AUTHOR}</div>
+      <div class="eyebrow">Proyecto de grado &nbsp;|&nbsp; {AUTHOR}</div>
       <div class="title">{escape(title)}</div>
       <div class="subtitle">{escape(subtitle)}</div>
     </div>
@@ -407,6 +407,19 @@ def progress_html(pos, total):
 HEAD = """
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Pantallas pequeñas o muy bajas: la página vuelve al desplazamiento normal. Va aquí y no en CSS porque
+     Gradio encierra las reglas de @media del parámetro css dentro de .contain y no alcanzarían html ni body. -->
+<style>
+@media (max-width: 760px), (max-height: 700px) {
+  html, body { overflow:auto !important; height:auto !important; }
+  html body gradio-app, html body .gradio-container.gradio-container { height:auto !important; min-height:100vh !important;
+       max-height:none !important; overflow:visible !important; }
+  html body .gradio-container.gradio-container > main, html body main.app, html body .gradio-container .main,
+  html body .gradio-container .main > .wrap, html body .gradio-container .contain,
+  html body .gradio-container .contain > .column { flex:none !important; height:auto !important; max-height:none !important;
+       overflow:visible !important; }
+}
+</style>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 """
 
@@ -511,7 +524,9 @@ gradio-app, .gradio-container { height:100vh !important; min-height:100vh !impor
 .consent-check input[type=checkbox]:checked { background-color:var(--navy) !important; border-color:var(--navy) !important; }
 
 /* Identificador */
-#name-box textarea, #name-box input { font-size:15px !important; border:1.5px solid var(--border) !important;
+#name-box, #name-box > label, #name-box .container, #name-box .input-container { padding:0 !important; margin:0 !important;
+           width:100% !important; max-width:none !important; }
+#name-box textarea, #name-box input { width:100% !important; box-sizing:border-box; font-size:15px !important; border:1.5px solid var(--border) !important;
        background:var(--card) !important; color:var(--ink) !important; padding:12px 14px !important; }
 #name-box textarea:focus, #name-box input:focus { border-color:var(--navy) !important; box-shadow:0 0 0 3px rgba(0,46,91,.12) !important; }
 
@@ -627,7 +642,7 @@ kbd { display:inline-flex; align-items:center; justify-content:center; min-width
 .footer { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; color:var(--muted);
           font-size:12px; padding:12px 24px 14px; margin-top:10px; border-top:1px solid var(--border); flex:none; }
 .footer-brand { font-family:var(--serif); font-weight:700; color:var(--navy); font-size:13px; }
-.footer-sep { width:4px; height:4px; background:var(--gold); display:inline-block; }
+.footer-sep { width:1px; height:12px; background:var(--faint); display:inline-block; }
 
 /* ---- Botones (planos, esquinas rectas) ----------------------------------- */
 button.lg, button.primary, button.secondary { transition:filter .15s ease, transform .05s ease; font-family:var(--sans) !important; }
@@ -678,11 +693,59 @@ button:active { transform:translateY(1px); }
 }
 /* Muy bajas: se vuelve al desplazamiento normal de la página */
 @media (max-height: 700px) {
-  html, body { overflow:auto; }
-  gradio-app, .gradio-container { height:auto !important; max-height:none !important; overflow:visible !important; }
   .block.consent-box { flex:none !important; height:380px !important; }
   .email-card { flex:none !important; }
   .email-card .body { flex:none !important; height:260px !important; }
+}
+/* ---- Móvil (≤ 760 px): página con desplazamiento normal y una sola columna ----------------------------- */
+@media (max-width: 760px) {
+  .welcome, .wide, .narrow, .survey { flex:none !important; height:auto !important; max-height:none !important;
+                                      overflow:visible !important; }
+  .welcome, .wide, .narrow, .survey { padding:18px 16px 8px !important; }
+  /* Cabecera compacta */
+  .header-top { padding:10px 16px !important; }
+  .header-logo .logo { height:40px; }
+  .header-meta { display:none !important; }
+  .header-main { padding:12px 16px 14px !important; }
+  .header .eyebrow { font-size:10px; letter-spacing:.08em; }
+  .header .title { font-size:21px !important; }
+  .header .subtitle { font-size:12px; margin-top:4px; }
+  /* Bienvenida: columnas apiladas */
+  .welcome > .row { flex:none !important; height:auto !important; flex-direction:column !important; flex-wrap:nowrap !important; gap:22px !important; }
+  .welcome > .row > .column { width:100% !important; min-width:0 !important; flex:none !important; overflow:visible !important; }
+  .block.consent-box { flex:none !important; height:340px !important; }
+  .consent-box span.md { padding:8px 16px 12px !important; }
+  .section-label small, .guide-sub { display:block !important; }
+  .note { display:flex !important; }
+  .guide { padding:14px 16px 6px; }
+  #btn-start { max-width:none; width:100%; }
+  /* Triaje: la PQR crece con su texto y los botones se apilan a lo ancho */
+  #email-box, #email-box .html-container, #email-box .prose { flex:none !important; overflow:visible !important; }
+  .email-card { flex:none !important; }
+  .email-meta { padding:18px 18px 0 !important; }
+  .email-card .subject { font-size:16.5px !important; }
+  .email-card .body { flex:none !important; height:auto !important; overflow:visible !important; padding:10px 18px 18px;
+                      font-size:13.5px; line-height:1.6; }
+  .email-card .body-text { text-align:justify; hyphens:auto; }
+  .progress-track { width:110px; }
+  .decision-hint { margin-top:18px; }
+  .decision-hint small { display:none; }   /* en el teléfono no hay teclado físico */
+  .decision-row { flex-direction:column !important; gap:8px !important; }
+  .decision-row > * { width:100% !important; min-width:0 !important; }
+  .actions-row { gap:8px !important; flex-wrap:nowrap !important; }
+  #btn-skip, #btn-quit { max-width:none !important; flex:1 1 0 !important; min-width:0 !important; margin:0 !important;
+                         white-space:normal; font-size:14px; }
+  /* Cuestionario y resumen */
+  .survey-actions { flex-direction:column-reverse !important; gap:8px !important; }
+  #btn-submit, #btn-later, #btn-continue, #btn-exit { max-width:none !important; width:100% !important; margin:0 !important; }
+  .stats { gap:10px; }
+  .stat { padding:14px 14px 12px; }
+  .stat .value { font-size:24px; }
+  .complete { font-size:13px; align-items:flex-start; }
+  .file-card code { word-break:break-all; }
+  /* Pie en líneas, sin separadores colgando */
+  .footer { flex-direction:column; gap:4px; padding:12px 16px 16px; text-align:center; }
+  .footer-sep { display:block; width:0; height:0; }
 }
 """
 
@@ -733,7 +796,7 @@ def render_email(state):
     subject = email["asunto"] or "(sin asunto)"
     body = email["cuerpo"] or "(sin cuerpo)"
     html = (f"<div class='email-card' lang='es'>"
-            f"<div class='email-meta'><div class='label'>PQR n.º {email['orden_llegada']} · Asunto</div>"
+            f"<div class='email-meta'><div class='label'>PQR n.º {email['orden_llegada']} | Asunto</div>"
             f"<div class='subject'>{escape(subject)}</div></div>"
             f"<div class='body'><span class='body-text'>{escape(body)}</span></div></div>")
     return html, progress_html(pos, total)
@@ -770,16 +833,16 @@ def summary_html(state, already_complete=False):
             if already_complete or done >= total else "")
     if questionnaire_done(state["slug"]):
         survey = (f"<div class='file-card'><div class='label'>Cuestionario de uso y apropiación</div>"
-                  f"<div class='path'>Respondido &nbsp;·&nbsp; <code>questionnaire/{state['slug']}.json</code>. ¡Gracias por su opinión!</div></div>")
+                  f"<div class='path'>Respondido &nbsp;|&nbsp; <code>questionnaire/{state['slug']}.json</code>. ¡Gracias por su opinión!</div></div>")
     elif done >= total:
         survey = ("<div class='file-card'><div class='label'>Cuestionario de uso y apropiación</div>"
-                  "<div class='path'>Pendiente &nbsp;·&nbsp; puede responderlo ahora con el botón <strong>Responder cuestionario</strong> "
+                  "<div class='path'>Pendiente &nbsp;|&nbsp; puede responderlo ahora con el botón <strong>Responder cuestionario</strong> "
                   "o más tarde ingresando con el mismo identificador.</div></div>")
     else:
         survey = ""
     return (f"{head}<div class='stats'>{cards}</div>"
             f"<div class='file-card'><div class='label'>Archivo del anotador</div>"
-            f"<div class='path'><code>manual/{state['slug']}.csv</code> &nbsp;·&nbsp; se sincroniza con el repositorio de datos "
+            f"<div class='path'><code>manual/{state['slug']}.csv</code> &nbsp;|&nbsp; se sincroniza con el repositorio de datos "
             f"en menos de un minuto; sus decisiones quedan guardadas aunque cierre esta ventana.</div></div>{survey}")
 
 
@@ -791,15 +854,15 @@ def show(screen, state, email="", progress="", summary=""):
     survey_reset = [gr.update()] * N_SURVEY_INPUTS
     if screen == 1:
         header = header_html("Triaje manual de PQRs",
-                             "Clasificación humana por nivel de urgencia · comparativa de tiempos", 1)
+                             "Clasificación humana por nivel de urgencia | comparativa de tiempos", 1)
         continue_lbl = gr.update()
     elif screen == 2:
         header = header_html("Triaje en curso",
-                             f"Anotador: {state['display']}  ·  clasificación a ciegas en orden de llegada", 2)
+                             f"Anotador: {state['display']}  |  clasificación a ciegas en orden de llegada", 2)
         continue_lbl = gr.update()
     elif screen == 3:
         header = header_html("Cuestionario de uso y apropiación",
-                             f"Anotador: {state['display']}  ·  su valoración de la plataforma", 3)
+                             f"Anotador: {state['display']}  |  valoración de la plataforma", 3)
         continue_lbl = gr.update()
         # Formulario en blanco para cada anotador
         survey_reset = ([gr.update(value=None)] * (len(SUS_ITEMS) + len(TAM_ITEMS))
@@ -917,7 +980,7 @@ THEME = gr.themes.Soft(primary_hue="blue", radius_size=gr.themes.sizes.radius_no
 with gr.Blocks(title="Triaje manual de PQRs", css=CSS, js=SHORTCUTS_JS, head=HEAD, theme=THEME) as demo:
     state = gr.State(None)
     header = gr.HTML(header_html("Triaje manual de PQRs",
-                                 "Clasificación humana por nivel de urgencia · comparativa de tiempos", 1),
+                                 "Clasificación humana por nivel de urgencia | comparativa de tiempos", 1),
                      elem_id="hdr")
 
     # Pantalla 1 · bienvenida: consentimiento (izquierda), identificador y guía (derecha).

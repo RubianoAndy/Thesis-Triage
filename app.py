@@ -398,8 +398,9 @@ def progress_html(pos, total):
     """«PQR n de N», porcentaje y barra de progreso dorada."""
     pct = pos / total * 100 if total else 0
     return (f"<div class='progress'><div class='progress-head'><div class='progress-text'>PQR "
-            f"<strong>{pos}</strong> de {total}</div><div class='progress-pct'>{pct:.0f} %</div></div>"
-            f"<div class='progress-track'><div class='progress-bar' style='width:{pct:.1f}%'></div></div></div>")
+            f"<strong>{pos}</strong> de {total}</div><div class='progress-meter'>"
+            f"<div class='progress-track'><div class='progress-bar' style='width:{pct:.1f}%'></div></div>"
+            f"<div class='progress-pct'>{pct:.0f} %</div></div></div></div>")
 
 
 # Tipografías institucionales: serif para títulos (tono académico) y sans para la lectura.
@@ -446,7 +447,7 @@ gradio-app, .gradio-container { height:100vh !important; min-height:100vh !impor
                   flex-wrap:nowrap !important; }   /* con wrap, la fila crecería hasta el contenido más alto */
 .welcome > .row > .column { min-height:0 !important; overflow:hidden; flex-wrap:nowrap !important; }
 .welcome > .row > .column > .block:not(.consent-box) { flex:none !important; overflow:visible !important; }  /* solo cede el consentimiento */
-#email-box, #email-box .html-container, #email-box .prose { flex:1 1 auto !important; min-height:0 !important;
+#email-box, #email-box .html-container, #email-box .prose { flex:0 1 auto !important; min-height:0 !important;
        display:flex !important; flex-direction:column !important; max-height:none !important; }
 
 /* ---- Cabecera institucional ------------------------------------------------ */
@@ -478,7 +479,7 @@ gradio-app, .gradio-container { height:100vh !important; min-height:100vh !impor
 /* ---- Contenedores de pantalla ------------------------------------------- */
 .narrow { max-width:760px; margin:0 auto; padding:32px 24px 12px; }
 .welcome { max-width:1320px; margin:0 auto; padding:24px 40px 8px; }
-.wide { max-width:1320px; margin:0 auto; padding:20px 40px 8px; }
+.wide { max-width:940px; width:100%; margin:0 auto; padding:28px 24px 8px; box-sizing:border-box; }
 .section-label { font-family:var(--serif); font-size:18px; font-weight:700; color:var(--navy); margin:4px 0 10px; line-height:1.2; }
 .section-label small { display:block; font-family:var(--sans); font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; }
 .hint { color:var(--muted); font-size:12.5px; margin:8px 0 10px; }
@@ -489,7 +490,7 @@ gradio-app, .gradio-container { height:100vh !important; min-height:100vh !impor
 /* Gradio aplica la clase tanto al bloque exterior como al <div class="prose"> interior; el texto vive en <span class="md">.
    Toda la cadena es una columna flex y SOLO el <span class="md"> se desplaza. */
 .block.consent-box { flex:1 1 0px !important; height:auto !important; max-height:none !important; min-height:0 !important;
-               overflow:hidden !important; border:1px solid var(--border) !important; border-top:3px solid var(--navy) !important;
+               overflow:hidden !important; border:1px solid var(--border) !important;
                background:var(--card) !important; padding:0 !important; box-shadow:0 1px 2px rgba(0,46,91,.06) !important;
                display:flex !important; flex-direction:column !important; }
 .block.consent-box > div:not(.wrap), .prose.consent-box { flex:1 1 0px !important; min-height:0 !important; height:auto !important;
@@ -526,32 +527,34 @@ gradio-app, .gradio-container { height:100vh !important; min-height:100vh !impor
 .guide-desc { font-size:13px; color:var(--ink); line-height:1.5; }
 kbd { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:22px; padding:0 6px;
       font-family:var(--sans); font-size:11.5px; font-weight:700; color:var(--navy); background:#FFFFFF;
-      border:1px solid var(--border); border-bottom-width:2px; }
+      border:1px solid var(--border) !important; }
 .note { display:flex; gap:10px; align-items:flex-start; background:var(--gold-soft);
         color:var(--ink); font-size:12.5px; line-height:1.5; text-align:justify; padding:10px 14px; margin-top:12px; }
 .note-icon { font-size:15px; line-height:1.3; }
 
 /* ---- Triaje -------------------------------------------------------------- */
-.progress { margin:0 0 14px; }
-.progress-head { display:flex; justify-content:space-between; align-items:baseline; }
-.progress-text { font-size:14px; color:var(--muted); }
-.progress-text strong { font-family:var(--serif); font-size:22px; color:var(--navy); margin-right:2px; }
-.progress-pct { font-size:12.5px; font-weight:600; color:var(--navy); letter-spacing:.04em; }
-.progress-track { height:8px; background:var(--track); margin-top:8px; }
-.progress-bar { height:100%; background:linear-gradient(90deg, var(--gold), #FFC43D); transition:width .3s ease; }
+.progress { margin:0; padding:0 0 14px; }
+.progress-head { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.progress-text { font-size:15px; color:var(--muted); }
+.progress-text strong { font-weight:700; color:var(--ink); }
+.progress-meter { display:flex; align-items:center; gap:12px; }
+.progress-track { width:220px; height:8px; background:var(--track); }
+.progress-bar { height:100%; background:var(--baja); transition:width .3s ease; }
+.progress-pct { font-size:14px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; min-width:46px; text-align:right; }
 
+/* PQR: hoja de lectura; el recuadro se ajusta al contenido y solo se desplaza si la PQR es muy larga */
 .email-card, .email-card * { color:var(--ink) !important; }
-.email-card { background:var(--card); border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,46,91,.08); overflow-wrap:anywhere;
-              display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
-.email-head { background:var(--navy); color:#FFFFFF !important; padding:10px 24px; display:flex; justify-content:space-between;
-              align-items:center; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
-.email-head, .email-head * { color:#DCE6F2 !important; }
-.email-head .tag { color:var(--gold) !important; }
-.email-meta { padding:18px 24px 14px; border-bottom:1px solid var(--border); }
-.email-card .label { font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--faint) !important; }
-.email-card .subject { font-family:var(--serif); font-size:23px; font-weight:700; line-height:1.3; margin:6px 0 0; color:var(--navy) !important; }
-.email-card .body { white-space:pre-wrap; font-size:15.5px; line-height:1.7; padding:18px 24px 22px;
-                    flex:1 1 auto; min-height:0; overflow-y:auto; }
+.email-card { background:var(--card); border:1px solid var(--border); box-shadow:0 1px 3px rgba(19,38,59,.06);
+              overflow-wrap:anywhere; display:flex; flex-direction:column; flex:0 1 auto; min-height:0; }
+.email-meta { padding:28px 36px 0; }
+.email-card .label { font-size:13.5px; font-weight:500; color:var(--muted) !important; }
+.email-card .subject { font-family:var(--serif); font-size:25px; font-weight:600; line-height:1.3; margin:6px 0 0;
+                       color:var(--ink) !important; }
+.email-card .body { white-space:pre-wrap; font-size:17px; line-height:1.75; padding:18px 36px 30px;
+                    flex:0 1 auto; min-height:0; overflow-y:auto; }
+.email-card .body-text { display:block; text-align:justify; hyphens:auto; }
+.decision-hint { font-size:15px; font-weight:600; color:var(--ink); margin:22px 0 0; }
+.decision-hint small { font-size:13.5px; font-weight:400; color:var(--muted); margin-left:8px; }
 
 /* ---- Cuestionario -------------------------------------------------------- */
 /* La pantalla ocupa el alto disponible y se desplaza por dentro, como el consentimiento */
@@ -565,10 +568,10 @@ kbd { display:inline-flex; align-items:center; justify-content:center; min-width
                 border:1px solid var(--border); padding:10px 16px; margin:0 0 6px; }
 .scale-item { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink); }
 .scale-n { width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-weight:700;
-           font-size:12px; color:var(--navy); background:var(--gold-soft); border:1px solid var(--gold); }
+           font-size:12px; color:var(--ink); background:var(--bg); border:1px solid var(--border); }
 .part { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:22px 0 4px; padding-bottom:8px;
-        border-bottom:2px solid var(--navy); }
-.part-n { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+        border-bottom:1px solid var(--border); }
+.part-n { font-size:13px; font-weight:600; color:var(--muted); }
 .part-t { font-family:var(--serif); font-size:18px; font-weight:700; color:var(--navy); }
 .part-s { font-size:12.5px; color:var(--muted); flex-basis:100%; }
 .dimension { font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
@@ -596,7 +599,7 @@ kbd { display:inline-flex; align-items:center; justify-content:center; min-width
                    background:var(--card) !important; color:var(--ink) !important; padding:10px 12px !important; }
 .open-q textarea:focus { border-color:var(--navy) !important; box-shadow:0 0 0 3px rgba(0,46,91,.12) !important; }
 #btn-submit { background:var(--gold) !important; color:var(--navy-deep) !important; font-weight:700; font-size:15px;
-              border:none !important; min-height:48px; max-width:320px; box-shadow:0 2px 0 #C98A00; }
+              border:none !important; min-height:48px; max-width:320px; }
 #btn-submit:hover { filter:brightness(1.05); }
 #btn-later { background:var(--card) !important; color:var(--muted) !important; font-weight:600;
              border:1.5px solid var(--border) !important; max-width:260px; min-height:44px; }
@@ -611,7 +614,7 @@ kbd { display:inline-flex; align-items:center; justify-content:center; min-width
 .complete { display:flex; gap:12px; align-items:center; background:var(--baja-soft);
             color:var(--baja); font-weight:600; font-size:14px; padding:12px 16px; margin:0 0 18px; }
 .stats { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin:4px 0 16px; }
-.stat { border:1px solid var(--border); border-top:4px solid var(--gold); background:var(--card); padding:16px 20px 14px;
+.stat { border:1px solid var(--border); background:var(--card); padding:18px 20px 16px;
         box-shadow:0 1px 2px rgba(0,46,91,.06); }
 .stat .value { font-family:var(--serif); font-size:32px; font-weight:700; color:var(--navy) !important; line-height:1.1; }
 .stat .label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) !important; margin-top:8px; }
@@ -631,14 +634,12 @@ button.lg, button.primary, button.secondary { transition:filter .15s ease, trans
 button:active { transform:translateY(1px); }
 #btn-start { background:var(--gold) !important; color:var(--navy-deep) !important; font-weight:700; font-size:15px;
              letter-spacing:.02em; border:none !important; min-height:50px; max-width:320px; margin:10px auto 0; display:block;
-             box-shadow:0 2px 0 #C98A00; }
+             }
 #btn-start:hover { filter:brightness(1.05); }
-#btn-alta, #btn-media, #btn-baja { min-height:58px; font-size:16px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-             border:none !important; display:flex; align-items:center; justify-content:center; gap:12px; }
-#btn-alta::after, #btn-media::after, #btn-baja::after { display:inline-flex; align-items:center; justify-content:center;
-             min-width:24px; height:22px; padding:0 6px; font-size:11.5px; font-weight:700; border:1px solid rgba(255,255,255,.55);
-             background:rgba(255,255,255,.14); }
-#btn-alta::after  { content:"A"; } #btn-media::after { content:"M"; } #btn-baja::after  { content:"B"; }
+#btn-alta, #btn-media, #btn-baja { min-height:54px; font-size:16px; font-weight:600;
+             border:none !important; display:flex; align-items:center; justify-content:center; gap:8px; }
+#btn-alta::after, #btn-media::after, #btn-baja::after { font-size:13px; font-weight:400; opacity:.8; }
+#btn-alta::after  { content:"(A)"; } #btn-media::after { content:"(M)"; } #btn-baja::after  { content:"(B)"; }
 #btn-alta  { background:var(--alta) !important; color:#FFFFFF !important; }
 #btn-media { background:var(--media) !important; color:#FFFFFF !important; }
 #btn-baja  { background:var(--baja) !important; color:#FFFFFF !important; }
@@ -650,9 +651,9 @@ button:active { transform:translateY(1px); }
 #btn-quit { max-width:250px; margin-left:auto; }
 #btn-exit { max-width:150px; margin-left:auto; }
 #btn-continue { background:var(--gold) !important; color:var(--navy-deep) !important; font-weight:700; border:none !important;
-                max-width:300px; min-height:44px; box-shadow:0 2px 0 #C98A00; }
+                max-width:300px; min-height:44px; }
 .actions-row { justify-content:space-between; margin-top:16px !important; }
-.decision-row { gap:12px !important; margin-top:16px !important; }
+.decision-row { gap:12px !important; margin-top:10px !important; }
 
 /* ---- Alturas de ventana reducidas (van al final para prevalecer sobre las reglas anteriores) ------------- */
 /* Alto medio (portátiles de 768 px): versión compacta de la bienvenida para que siga cabiendo sin desplazamiento */
@@ -672,7 +673,7 @@ button:active { transform:translateY(1px); }
   .header-top { padding:8px 40px 7px; }
   .header-main { padding:10px 40px 12px; }
   .header .title { font-size:23px; }
-  .email-meta { padding:12px 24px 10px; }
+  .email-meta { padding:18px 36px 0; }
   .email-card .subject { font-size:20px; }
 }
 /* Muy bajas: se vuelve al desplazamiento normal de la página */
@@ -731,12 +732,10 @@ def render_email(state):
     state["start"] = time.perf_counter()   # el cronómetro arranca cuando la PQR queda visible
     subject = email["asunto"] or "(sin asunto)"
     body = email["cuerpo"] or "(sin cuerpo)"
-    html = (f"<div class='email-card'>"
-            f"<div class='email-head'><span>PQR entrante</span>"
-            f"<span class='tag'>Orden de llegada nº {email['orden_llegada']}</span></div>"
-            f"<div class='email-meta'><div class='label'>Asunto</div>"
+    html = (f"<div class='email-card' lang='es'>"
+            f"<div class='email-meta'><div class='label'>PQR n.º {email['orden_llegada']} · Asunto</div>"
             f"<div class='subject'>{escape(subject)}</div></div>"
-            f"<div class='body'>{escape(body)}</div></div>")
+            f"<div class='body'><span class='body-text'>{escape(body)}</span></div></div>")
     return html, progress_html(pos, total)
 
 
@@ -944,6 +943,8 @@ with gr.Blocks(title="Triaje manual de PQRs", css=CSS, js=SHORTCUTS_JS, head=HEA
     with gr.Column(visible=False, elem_classes=["wide"]) as triage:
         progress = gr.HTML()
         email_html = gr.HTML(elem_id="email-box")
+        gr.HTML("<div class='decision-hint'>¿Qué nivel de urgencia tiene esta PQR?"
+                "<small>También puede usar las teclas A, M y B.</small></div>")
         with gr.Row(elem_classes=["decision-row"]):
             alta_btn = gr.Button("Alta", elem_id="btn-alta")
             media_btn = gr.Button("Media", elem_id="btn-media")

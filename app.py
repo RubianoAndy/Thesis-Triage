@@ -267,7 +267,7 @@ CONSENT_MD = f"""
 
 **Propósito.** El ejercicio forma parte de una investigación que compara la clasificación automática de
 PQRs, realizada por un modelo de inteligencia artificial, frente a la clasificación hecha por personas. Su
-tarea consiste en leer, una a una, las PQRs de un lote y asignar a cada una un nivel de urgencia (Alta,
+tarea consiste en leer, una a una, las **{len(LOT)} PQRs** de un lote y asignar a cada una un nivel de urgencia (Alta,
 Media o Baja). La plataforma presenta las PQRs en orden de llegada y mide el tiempo empleado en cada
 decisión. Al finalizar, usted responde un cuestionario breve sobre su experiencia de uso y la utilidad que
 percibe de la plataforma, compuesto por una escala de usabilidad de diez afirmaciones, nueve afirmaciones
